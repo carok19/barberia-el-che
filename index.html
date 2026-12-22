@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>Barbería El Che</title>
+<meta name="claude:search" content="Página de una barbería de hombres llamada Barbería El Che, con estilo clásico oscuro y dorado. Muestra los servicios con sus precios en bolivianos, una galería de cortes y los horarios de atención. Tiene un formulario para reservar turno (elegir servicio, día y hora) y un panel con PIN para que el dueño vea las reservas. Es una maqueta de barbershop / peluquería para celular." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --negro: #15110d;
+    --superf: #1e1811;
+    --superf-2: #261e15;
+    --crema: #f3ebdd;
+    --crema-2: #d8cab4;
+    --tenue: #a08e74;
+    --tenue-2: #6f6150;
+    --ambar: #d7a24e;
+    --ambar-osc: #b9832f;
+    --linea: rgba(215, 162, 78, 0.16);
+    --linea-2: rgba(215, 162, 78, 0.32);
+    --verde: #7fb17a;
+    --rojo: #cf7a5f;
+    --display: "Oswald", sans-serif;
+    --sans: "Barlow", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { font-family: var(--sans); background: #0d0a07; color: var(--crema); font-weight: 300; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+
+  .app { max-width: 440px; margin: 0 auto; background: var(--negro); min-height: 100vh; position: relative; box-shadow: 0 0 90px -20px rgba(0,0,0,0.8); overflow: hidden; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; height: 440px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .hero-img { position: absolute; inset: 0; background: url('barberia/hero.jpg') center/cover; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,10,7,0.55) 0%, rgba(13,10,7,0.1) 35%, rgba(13,10,7,0.5) 65%, var(--negro) 100%); }
+  .hero-contenido { position: relative; z-index: 2; padding: 0 26px 34px; }
+  .hero-eyebrow { font-family: var(--display); font-weight: 500; font-size: 0.78rem; letter-spacing: 0.4em; color: var(--ambar); text-transform: uppercase; margin-bottom: 10px; }
+  .hero-nombre { font-family: var(--display); font-weight: 700; font-size: 3.5rem; line-height: 0.92; text-transform: uppercase; letter-spacing: 0.01em; color: #fff; }
+  .hero-linea { width: 54px; height: 3px; background: var(--ambar); margin: 18px 0; }
+  .hero-abierto { display: inline-flex; align-items: center; gap: 9px; font-family: var(--display); font-weight: 400; font-size: 0.92rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--crema); }
+  .punto { width: 9px; height: 9px; border-radius: 50%; background: var(--verde); box-shadow: 0 0 0 4px rgba(127,177,122,0.22); }
+  .punto.cerrado { background: var(--rojo); box-shadow: 0 0 0 4px rgba(207,122,95,0.22); }
+
+  /* ---------- secciones ---------- */
+  .seccion { padding: 40px 26px; }
+  .seccion-cabe { margin-bottom: 26px; }
+  .seccion-label { font-family: var(--display); font-weight: 500; font-size: 0.76rem; letter-spacing: 0.34em; color: var(--ambar); text-transform: uppercase; }
+  .seccion-titulo { font-family: var(--display); font-weight: 600; font-size: 2.1rem; text-transform: uppercase; line-height: 1; margin-top: 8px; color: var(--crema); letter-spacing: 0.01em; }
+
+  /* lista de precios */
+  .precios { display: flex; flex-direction: column; }
+  .precio-item { display: flex; align-items: baseline; gap: 12px; padding: 17px 0; border-bottom: 1px solid var(--linea); }
+  .precio-item:last-child { border-bottom: none; }
+  .precio-nom { font-family: var(--display); font-weight: 500; font-size: 1.22rem; text-transform: uppercase; letter-spacing: 0.02em; color: var(--crema); white-space: nowrap; }
+  .precio-desc { font-size: 0.82rem; color: var(--tenue); display: block; font-family: var(--sans); text-transform: none; letter-spacing: 0; margin-top: 1px; font-weight: 300; }
+  .precio-puntos { flex: 1; border-bottom: 1px dotted var(--tenue-2); transform: translateY(-5px); min-width: 20px; }
+  .precio-val { font-family: var(--display); font-weight: 600; font-size: 1.4rem; color: var(--ambar); white-space: nowrap; }
+  .precio-val span { font-size: 0.82rem; color: var(--tenue); font-weight: 400; }
+
+  /* bandas de foto */
+  .banda { position: relative; height: 230px; overflow: hidden; }
+  .banda-img { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  .banda::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--negro), transparent 25%, transparent 70%, var(--negro)); }
+  .banda-txt { position: absolute; left: 26px; bottom: 22px; z-index: 2; }
+  .banda-txt .g { font-family: var(--display); font-weight: 600; font-size: 1.8rem; text-transform: uppercase; color: #fff; line-height: 1; }
+  .banda-txt .p { font-size: 0.86rem; color: var(--crema-2); margin-top: 4px; }
+
+  .galeria { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 26px 10px; }
+  .galeria-foto { height: 150px; border-radius: 12px; background-size: cover; background-position: center; }
+
+  /* horarios */
+  .horarios { background: var(--superf); border: 1px solid var(--linea); border-radius: 18px; overflow: hidden; }
+  .horario-fila { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; border-bottom: 1px solid var(--linea); }
+  .horario-fila:last-child { border-bottom: none; }
+  .horario-fila.hoy { background: rgba(215, 162, 78, 0.08); }
+  .horario-dia { font-family: var(--display); font-weight: 400; font-size: 1.02rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--crema); }
+  .horario-fila.hoy .horario-dia { color: var(--ambar); font-weight: 500; }
+  .horario-dia .tag-hoy { font-size: 0.64rem; background: var(--ambar); color: var(--negro); padding: 2px 8px; border-radius: 100px; margin-left: 8px; letter-spacing: 0.08em; font-weight: 600; vertical-align: middle; }
+  .horario-hr { font-family: var(--sans); font-size: 0.96rem; color: var(--crema-2); }
+  .horario-hr.cerrado { color: var(--rojo); }
+
+  /* contacto */
+  .contacto { padding: 40px 26px 44px; text-align: center; border-top: 1px solid var(--linea); }
+  .contacto-marca { font-family: var(--display); font-weight: 700; font-size: 1.8rem; text-transform: uppercase; color: var(--crema); }
+  .contacto-dir { color: var(--tenue); font-size: 0.92rem; margin: 10px 0 24px; }
+  .btn-wa { display: inline-flex; align-items: center; justify-content: center; gap: 11px; width: 100%; background: var(--ambar); color: var(--negro); font-family: var(--display); font-weight: 600; font-size: 1.02rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 17px; border-radius: 100px; border: none; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+  .btn-wa:active { background: var(--ambar-osc); transform: scale(0.99); }
+  .btn-wa svg { width: 20px; height: 20px; fill: var(--negro); }
+  .contacto-redes { margin-top: 20px; display: flex; gap: 22px; justify-content: center; }
+  .contacto-redes a { color: var(--tenue); font-family: var(--display); font-weight: 400; font-size: 0.88rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; display: inline-flex; align-items: center; gap: 7px; }
+  .contacto-redes svg { width: 17px; height: 17px; fill: currentColor; }
+  .pie { text-align: center; padding: 20px; font-size: 0.74rem; color: var(--tenue-2); letter-spacing: 0.04em; }
+
+  /* botón reservar en hero */
+  .hero-reservar { margin-top: 22px; display: inline-flex; align-items: center; gap: 10px; background: var(--ambar); color: var(--negro); font-family: var(--display); font-weight: 600; font-size: 1rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 15px 30px; border-radius: 100px; border: none; cursor: pointer; transition: all 0.2s; }
+  .hero-reservar:active { background: var(--ambar-osc); transform: scale(0.98); }
+  .hero-reservar svg { width: 18px; height: 18px; stroke: var(--negro); fill: none; stroke-width: 2; }
+
+  /* modales */
+  .modal { position: fixed; inset: 0; background: rgba(8,6,4,0.72); backdrop-filter: blur(4px); z-index: 80; display: none; }
+  .modal.abierto { display: block; animation: fade 0.25s ease; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .hoja { position: absolute; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 440px; max-height: 92vh; background: var(--negro); border-top: 1px solid var(--linea-2); border-radius: 24px 24px 0 0; overflow-y: auto; animation: sube 0.35s cubic-bezier(0.2,0.9,0.3,1) both; }
+  @keyframes sube { from { transform: translate(-50%, 100%); } to { transform: translate(-50%, 0); } }
+  .hoja-asa { width: 42px; height: 4px; border-radius: 4px; background: var(--tenue-2); margin: 12px auto 2px; }
+  .hoja-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; border-bottom: 1px solid var(--linea); position: sticky; top: 0; background: var(--negro); z-index: 2; }
+  .hoja-top h3 { font-family: var(--display); font-weight: 600; font-size: 1.3rem; text-transform: uppercase; letter-spacing: 0.02em; }
+  .cerrar { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--linea-2); background: none; color: var(--crema); cursor: pointer; font-size: 1.1rem; }
+  .hoja-cuerpo { padding: 22px 24px 32px; }
+
+  .campo-label { font-family: var(--display); font-weight: 500; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ambar); margin: 22px 0 12px; }
+  .campo-label:first-child { margin-top: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+  .chip { padding: 11px 16px; border: 1px solid var(--linea-2); border-radius: 100px; background: var(--superf); color: var(--crema); font-family: var(--sans); font-size: 0.9rem; cursor: pointer; transition: all 0.18s; }
+  .chip:active { transform: scale(0.97); }
+  .chip.sel { background: var(--ambar); color: var(--negro); border-color: var(--ambar); font-weight: 500; }
+  .chip .pz { color: var(--tenue); font-size: 0.82rem; margin-left: 4px; }
+  .chip.sel .pz { color: var(--negro); }
+  .chip-dia { display: flex; flex-direction: column; align-items: center; min-width: 62px; gap: 2px; border-radius: 14px; padding: 10px 6px; }
+  .chip-dia .d { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.8; }
+  .chip-dia .n { font-family: var(--display); font-weight: 600; font-size: 1.3rem; }
+  .horas-g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .hora-c { padding: 11px 4px; border: 1px solid var(--linea-2); border-radius: 10px; background: var(--superf); color: var(--crema); font-family: var(--sans); font-size: 0.88rem; cursor: pointer; text-align: center; transition: all 0.18s; }
+  .hora-c.sel { background: var(--ambar); color: var(--negro); border-color: var(--ambar); font-weight: 600; }
+  .hora-c.ocup { opacity: 0.3; text-decoration: line-through; cursor: not-allowed; }
+  .ipt { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--linea-2); background: var(--superf); color: var(--crema); font-family: var(--sans); font-size: 0.96rem; font-weight: 300; margin-bottom: 4px; }
+  .ipt:focus { outline: none; border-color: var(--ambar); }
+  .btn-oro { width: 100%; background: var(--ambar); color: var(--negro); font-family: var(--display); font-weight: 600; font-size: 1.02rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 16px; border-radius: 100px; border: none; cursor: pointer; margin-top: 26px; transition: all 0.2s; }
+  .btn-oro:active { background: var(--ambar-osc); }
+  .btn-oro:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .ok-reserva { text-align: center; padding: 30px 10px; }
+  .ok-circ { width: 80px; height: 80px; margin: 0 auto 20px; border-radius: 50%; background: rgba(127,177,122,0.15); display: grid; place-items: center; }
+  .ok-circ svg { width: 42px; height: 42px; stroke: var(--verde); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .ok-reserva h3 { font-family: var(--display); font-weight: 600; font-size: 1.6rem; text-transform: uppercase; margin-bottom: 10px; }
+  .ok-reserva p { color: var(--tenue); font-size: 0.94rem; }
+  .ok-det { color: var(--ambar); font-family: var(--display); font-weight: 500; font-size: 1.05rem; margin: 16px 0 24px; text-transform: uppercase; letter-spacing: 0.02em; }
+
+  /* panel dueño */
+  .duenio-link { display: block; margin: 16px auto 0; background: none; border: none; color: var(--tenue-2); font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.04em; cursor: pointer; text-decoration: underline; }
+  .reserva-row { display: flex; gap: 12px; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--linea); }
+  .reserva-hora { font-family: var(--display); font-weight: 600; font-size: 1.05rem; color: var(--ambar); flex-shrink: 0; width: 86px; }
+  .reserva-hora span { display: block; font-family: var(--sans); font-weight: 300; font-size: 0.72rem; color: var(--tenue); text-transform: capitalize; }
+  .reserva-med { flex: 1; min-width: 0; }
+  .reserva-cli { font-size: 1rem; color: var(--crema); }
+  .reserva-serv { font-size: 0.82rem; color: var(--tenue); }
+  .reserva-tel { font-size: 0.78rem; color: var(--ambar-osc); }
+  .reserva-x { width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--linea-2); background: none; color: var(--rojo); cursor: pointer; flex-shrink: 0; font-size: 1rem; }
+  .reserva-x.confirmando { width: auto; padding: 0 12px; background: var(--rojo); color: #fff; border-color: var(--rojo); font-family: var(--sans); font-size: 0.82rem; }
+  .vacio-msg { text-align: center; color: var(--tenue); padding: 40px 10px; font-size: 0.94rem; }
+  .duenio-badge { display: inline-block; background: rgba(215,162,78,0.14); color: var(--ambar); font-family: var(--display); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 12px; border-radius: 100px; margin-bottom: 16px; }
+
+  .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(16px); background: var(--superf-2); border: 1px solid var(--linea-2); color: var(--crema); padding: 13px 24px; border-radius: 100px; font-size: 0.9rem; z-index: 90; opacity: 0; pointer-events: none; transition: all 0.3s; }
+  .toast.ver { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  ::selection { background: var(--ambar); color: var(--negro); }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-img"></div>
+    <div class="hero-contenido">
+      <div class="hero-eyebrow">Barbería de caballeros</div>
+      <h1 class="hero-nombre">Barbería<br>El Che</h1>
+      <div class="hero-linea"></div>
+      <div class="hero-abierto"><span class="punto" id="punto"></span><span id="estado-txt">Abierto ahora</span></div>
+      <br>
+      <button class="hero-reservar" onclick="abrirReserva()">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+        Reservar turno
+      </button>
+    </div>
+  </header>
+
+  <!-- SERVICIOS Y PRECIOS -->
+  <section class="seccion">
+    <div class="seccion-cabe">
+      <div class="seccion-label">La casa</div>
+      <h2 class="seccion-titulo">Servicios y precios</h2>
+    </div>
+    <div class="precios">
+      <div class="precio-item">
+        <div><div class="precio-nom">Corte de cabello</div><span class="precio-desc">A máquina y tijera, lavado incluido</span></div>
+        <div class="precio-puntos"></div>
+        <div class="precio-val">30 <span>Bs</span></div>
+      </div>
+      <div class="precio-item">
+        <div><div class="precio-nom">Corte + barba</div><span class="precio-desc">El combo completo</span></div>
+        <div class="precio-puntos"></div>
+        <div class="precio-val">45 <span>Bs</span></div>
+      </div>
+      <div class="precio-item">
+        <div><div class="precio-nom">Arreglo de barba</div><span class="precio-desc">Perfilado y toalla caliente</span></div>
+        <div class="precio-puntos"></div>
+        <div class="precio-val">20 <span>Bs</span></div>
+      </div>
+      <div class="precio-item">
+        <div><div class="precio-nom">Afeitado clásico</div><span class="precio-desc">A navaja, al ras</span></div>
+        <div class="precio-puntos"></div>
+        <div class="precio-val">30 <span>Bs</span></div>
+      </div>
+      <div class="precio-item">
+        <div><div class="precio-nom">Corte con diseño</div><span class="precio-desc">Líneas y figuras</span></div>
+        <div class="precio-puntos"></div>
+        <div class="precio-val">35 <span>Bs</span></div>
+      </div>
+      <div class="precio-item">
+        <div><div class="precio-nom">Corte para niño</div><span class="precio-desc">Menores de 10 años</span></div>
+        <div class="precio-puntos"></div>
+        <div class="precio-val">25 <span>Bs</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- banda foto -->
+  <div class="banda">
+    <div class="banda-img" style="background-image:url('barberia/fade.jpg')"></div>
+    <div class="banda-txt"><div class="g">El mejor fade</div><div class="p">Manos expertas, filo perfecto</div></div>
+  </div>
+
+  <!-- galería -->
+  <section class="seccion" style="padding-bottom: 20px;">
+    <div class="seccion-cabe">
+      <div class="seccion-label">El trabajo</div>
+      <h2 class="seccion-titulo">Nuestros cortes</h2>
+    </div>
+  </section>
+  <div class="galeria">
+    <div class="galeria-foto" style="background-image:url('barberia/nino.jpg')"></div>
+    <div class="galeria-foto" style="background-image:url('barberia/retrato.jpg')"></div>
+    <div class="galeria-foto" style="background-image:url('barberia/corte.jpg')"></div>
+    <div class="galeria-foto" style="background-image:url('barberia/barba.jpg')"></div>
+  </div>
+
+  <!-- HORARIOS -->
+  <section class="seccion">
+    <div class="seccion-cabe">
+      <div class="seccion-label">Cuándo venir</div>
+      <h2 class="seccion-titulo">Horarios</h2>
+    </div>
+    <div class="horarios" id="horarios"></div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contacto">
+    <div class="contacto-marca">Barbería El Che</div>
+    <div class="contacto-dir">Av. Principal #123 · tu ciudad</div>
+    <button class="btn-wa" onclick="abrirReserva()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+      Reservar turno
+    </button>
+    <div class="contacto-redes">
+      <a href="#" onclick="return false"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.36 2.67.94 3.34.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.3 1.46-.72 2.12-1.38.66-.66 1.08-1.33 1.38-2.12.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.3-.79-.72-1.46-1.38-2.12-.66-.66-1.33-1.08-2.12-1.38-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1018.16 12 6.16 6.16 0 0012 5.84zM12 16a4 4 0 114-4 4 4 0 01-4 4zm6.41-10.85a1.44 1.44 0 101.44 1.44 1.44 1.44 0 00-1.44-1.44z"/></svg>Instagram</a>
+      <a href="#" onclick="return false"><svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/></svg>WhatsApp</a>
+    </div>
+  </section>
+  <div class="pie">
+    Barbería El Che · 2026
+    <button class="duenio-link" onclick="abrirDuenio()">Soy el dueño · ver reservas</button>
+  </div>
+</div>
+
+<!-- MODAL RESERVAR -->
+<div class="modal" id="modal-reserva">
+  <div class="hoja">
+    <div class="hoja-asa"></div>
+    <div class="hoja-top"><h3>Reservar turno</h3><button class="cerrar" onclick="cerrarReserva()">✕</button></div>
+    <div class="hoja-cuerpo" id="form-reserva">
+      <div class="campo-label">1 · Elegí el servicio</div>
+      <div class="chips" id="r-servicios"></div>
+      <div class="campo-label">2 · Elegí el día</div>
+      <div class="chips" id="r-dias"></div>
+      <div class="campo-label">3 · Elegí la hora</div>
+      <div class="horas-g" id="r-horas"></div>
+      <div class="campo-label">4 · Tus datos</div>
+      <input class="ipt" id="r-nombre" type="text" placeholder="Tu nombre" />
+      <input class="ipt" id="r-tel" type="tel" inputmode="numeric" placeholder="Tu celular" style="margin-top:9px" />
+      <button class="btn-oro" id="r-confirmar" disabled onclick="confirmarReserva()">Confirmar reserva</button>
+    </div>
+    <div class="hoja-cuerpo" id="ok-reserva" style="display:none">
+      <div class="ok-reserva">
+        <div class="ok-circ"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+        <h3>¡Turno reservado!</h3>
+        <p>Te esperamos en Barbería El Che.</p>
+        <div class="ok-det" id="ok-det">—</div>
+        <button class="btn-oro" onclick="cerrarReserva()" style="max-width:220px;margin:0 auto">Listo</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DUEÑO -->
+<div class="modal" id="modal-duenio">
+  <div class="hoja">
+    <div class="hoja-asa"></div>
+    <div class="hoja-top"><h3>Reservas</h3><button class="cerrar" onclick="cerrarDuenio()">✕</button></div>
+    <div class="hoja-cuerpo" id="duenio-pin">
+      <div class="campo-label">Panel del dueño</div>
+      <p style="color:var(--tenue);font-size:0.9rem;margin-bottom:16px">Escribí tu PIN para ver las reservas.</p>
+      <input class="ipt" id="pin-input" type="password" inputmode="numeric" placeholder="PIN" />
+      <p id="pin-error" style="color:var(--rojo);font-size:0.84rem;height:18px;margin-top:6px"></p>
+      <button class="btn-oro" onclick="verificarPin()">Entrar</button>
+    </div>
+    <div class="hoja-cuerpo" id="duenio-lista" style="display:none">
+      <span class="duenio-badge">Panel del dueño</span>
+      <div id="lista-reservas"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+  const horario = [
+    { dia: "Lunes", n: 1, abre: "09:00", cierra: "20:00", h: [9, 20] },
+    { dia: "Martes", n: 2, abre: "09:00", cierra: "20:00", h: [9, 20] },
+    { dia: "Miércoles", n: 3, abre: "09:00", cierra: "20:00", h: [9, 20] },
+    { dia: "Jueves", n: 4, abre: "09:00", cierra: "20:00", h: [9, 20] },
+    { dia: "Viernes", n: 5, abre: "09:00", cierra: "20:00", h: [9, 20] },
+    { dia: "Sábado", n: 6, abre: "09:00", cierra: "18:00", h: [9, 18] },
+    { dia: "Domingo", n: 0, abre: null, cierra: null, h: null }
+  ];
+  const ahora = new Date();
+  const diaHoy = ahora.getDay();
+  const horaHoy = ahora.getHours() + ahora.getMinutes() / 60;
+
+  const cont = document.getElementById('horarios');
+  cont.innerHTML = horario.map(d => {
+    const esHoy = d.n === diaHoy;
+    const txt = d.h ? `${d.abre} – ${d.cierra}` : 'Cerrado';
+    return `<div class="horario-fila ${esHoy ? 'hoy' : ''}">
+      <div class="horario-dia">${d.dia}${esHoy ? '<span class="tag-hoy">HOY</span>' : ''}</div>
+      <div class="horario-hr ${d.h ? '' : 'cerrado'}">${txt}</div>
+    </div>`;
+  }).join('');
+
+  const hoyData = horario.find(d => d.n === diaHoy);
+  const abierto = hoyData && hoyData.h && horaHoy >= hoyData.h[0] && horaHoy < hoyData.h[1];
+  const punto = document.getElementById('punto');
+  const estadoTxt = document.getElementById('estado-txt');
+  if (abierto) {
+    estadoTxt.textContent = `Abierto ahora · cierra ${hoyData.cierra}`;
+  } else {
+    punto.classList.add('cerrado');
+    estadoTxt.textContent = 'Cerrado ahora';
+  }
+
+  /* ================= RESERVAS EN LA PÁGINA ================= */
+  const PIN_DUENIO = "1234"; // << cambia este PIN; solo el dueño debe saberlo
+  const servicios = [
+    { nombre: "Corte de cabello", precio: 30 },
+    { nombre: "Corte + barba", precio: 45 },
+    { nombre: "Arreglo de barba", precio: 20 },
+    { nombre: "Afeitado clásico", precio: 30 },
+    { nombre: "Corte con diseño", precio: 35 },
+    { nombre: "Corte para niño", precio: 25 }
+  ];
+  const nombresDia = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+  const sel = { servicio: null, dia: null, hora: null };
+
+  function getReservas(){ try { return JSON.parse(localStorage.getItem('reservas_elche') || '[]'); } catch { return []; } }
+  function setReservas(r){ localStorage.setItem('reservas_elche', JSON.stringify(r)); }
+
+  function abrirReserva(){
+    sel.servicio = null; sel.dia = null; sel.hora = null;
+    document.getElementById('form-reserva').style.display = '';
+    document.getElementById('ok-reserva').style.display = 'none';
+    document.getElementById('r-nombre').value = '';
+    document.getElementById('r-tel').value = '';
+    pintarServicios(); pintarDias(); pintarHoras(); revisar();
+    document.getElementById('modal-reserva').classList.add('abierto');
+  }
+  function cerrarReserva(){ document.getElementById('modal-reserva').classList.remove('abierto'); }
+
+  function pintarServicios(){
+    document.getElementById('r-servicios').innerHTML = servicios.map((s,i) =>
+      `<button class="chip ${sel.servicio===i?'sel':''}" onclick="elegirServicio(${i})">${s.nombre}<span class="pz">${s.precio} Bs</span></button>`).join('');
+  }
+  window.elegirServicio = i => { sel.servicio = i; pintarServicios(); revisar(); };
+
+  function proximosDias(){
+    const dias = []; const d = new Date();
+    for (let i = 0; dias.length < 7; i++){
+      const f = new Date(); f.setDate(d.getDate() + i);
+      if (f.getDay() !== 0) dias.push(f); // domingo cerrado
+    }
+    return dias;
+  }
+  let listaDias = [];
+  function pintarDias(){
+    listaDias = proximosDias();
+    document.getElementById('r-dias').innerHTML = listaDias.map((f,i) =>
+      `<button class="chip chip-dia ${sel.dia===i?'sel':''}" onclick="elegirDia(${i})">
+        <span class="d">${nombresDia[f.getDay()]}</span><span class="n">${f.getDate()}</span></button>`).join('');
+  }
+  window.elegirDia = i => { sel.dia = i; sel.hora = null; pintarDias(); pintarHoras(); revisar(); };
+
+  function horasDelDia(f){
+    const cierra = f.getDay() === 6 ? 18 : 20;
+    const hs = [];
+    for (let h = 9; h < cierra; h++){ hs.push(`${String(h).padStart(2,'0')}:00`); hs.push(`${String(h).padStart(2,'0')}:30`); }
+    return hs;
+  }
+  function pintarHoras(){
+    const cont = document.getElementById('r-horas');
+    if (sel.dia === null){ cont.innerHTML = '<p style="color:var(--tenue);font-size:0.86rem;grid-column:1/-1">Elegí primero un día.</p>'; return; }
+    const f = listaDias[sel.dia];
+    const clave = f.toISOString().slice(0,10);
+    const ocupadas = getReservas().filter(r => r.fecha === clave).map(r => r.hora);
+    cont.innerHTML = horasDelDia(f).map(h => {
+      const occ = ocupadas.includes(h);
+      return `<button class="hora-c ${occ?'ocup':''} ${sel.hora===h?'sel':''}" ${occ?'disabled':''} onclick="elegirHora('${h}')">${h}</button>`;
+    }).join('');
+  }
+  window.elegirHora = h => { sel.hora = h; pintarHoras(); revisar(); };
+
+  const rNom = document.getElementById('r-nombre'), rTel = document.getElementById('r-tel');
+  rNom.addEventListener('input', revisar); rTel.addEventListener('input', revisar);
+  function revisar(){
+    document.getElementById('r-confirmar').disabled =
+      !(sel.servicio !== null && sel.dia !== null && sel.hora && rNom.value.trim() && rTel.value.trim());
+  }
+
+  function confirmarReserva(){
+    const f = listaDias[sel.dia];
+    const r = {
+      servicio: servicios[sel.servicio].nombre,
+      precio: servicios[sel.servicio].precio,
+      fecha: f.toISOString().slice(0,10),
+      diaTxt: `${nombresDia[f.getDay()]} ${f.getDate()}`,
+      hora: sel.hora,
+      nombre: rNom.value.trim(),
+      tel: rTel.value.trim(),
+      creada: Date.now()
+    };
+    const todas = getReservas(); todas.push(r); setReservas(todas);
+    document.getElementById('ok-det').textContent = `${r.servicio} · ${r.diaTxt} · ${r.hora}`;
+    document.getElementById('form-reserva').style.display = 'none';
+    document.getElementById('ok-reserva').style.display = '';
+  }
+
+  /* panel dueño */
+  function abrirDuenio(){
+    document.getElementById('duenio-pin').style.display = '';
+    document.getElementById('duenio-lista').style.display = 'none';
+    document.getElementById('pin-input').value = '';
+    document.getElementById('pin-error').textContent = '';
+    document.getElementById('modal-duenio').classList.add('abierto');
+    setTimeout(() => document.getElementById('pin-input').focus(), 200);
+  }
+  function verificarPin(){
+    const pin = document.getElementById('pin-input').value.trim();
+    if (pin !== PIN_DUENIO){ document.getElementById('pin-error').textContent = 'PIN incorrecto. Probá de nuevo.'; return; }
+    pintarReservas();
+    document.getElementById('duenio-pin').style.display = 'none';
+    document.getElementById('duenio-lista').style.display = '';
+  }
+  document.getElementById('pin-input').addEventListener('keydown', e => { if (e.key === 'Enter') verificarPin(); });
+  function cerrarDuenio(){ document.getElementById('modal-duenio').classList.remove('abierto'); }
+
+  function pintarReservas(){
+    const todas = getReservas().sort((a,b) => (a.fecha+a.hora).localeCompare(b.fecha+b.hora));
+    const cont = document.getElementById('lista-reservas');
+    if (!todas.length){ cont.innerHTML = '<div class="vacio-msg">Todavía no hay reservas.<br>Cuando un cliente reserve, aparecerá aquí.</div>'; return; }
+    cont.innerHTML = todas.map((r,i) => `
+      <div class="reserva-row">
+        <div class="reserva-hora">${r.hora}<span>${r.diaTxt}</span></div>
+        <div class="reserva-med">
+          <div class="reserva-cli">${r.nombre}</div>
+          <div class="reserva-serv">${r.servicio} · ${r.precio} Bs</div>
+          <div class="reserva-tel">${r.tel}</div>
+        </div>
+        <button class="reserva-x" onclick="borrarReserva(${r.creada}, this)" aria-label="Borrar">✕</button>
+      </div>`).join('');
+  }
+  window.borrarReserva = (id, btn) => {
+    if (btn && btn.dataset.confirm !== 'si'){
+      btn.dataset.confirm = 'si';
+      btn.textContent = '¿Borrar?';
+      btn.classList.add('confirmando');
+      setTimeout(() => { if (btn.isConnected){ btn.dataset.confirm = ''; btn.textContent = '✕'; btn.classList.remove('confirmando'); } }, 3000);
+      return;
+    }
+    setReservas(getReservas().filter(r => r.creada !== id));
+    pintarReservas();
+    mostrarToast('Reserva borrada');
+  };
+
+  let toastT;
+  function mostrarToast(t){
+    const el = document.getElementById('toast'); el.textContent = t; el.classList.add('ver');
+    clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('ver'), 2500);
+  }
+
+  // cerrar modales tocando el fondo
+  document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('abierto'); }));
+  window.abrirReserva = abrirReserva; window.cerrarReserva = cerrarReserva;
+  window.abrirDuenio = abrirDuenio; window.cerrarDuenio = cerrarDuenio;
+  window.confirmarReserva = confirmarReserva;
+</script>
+</body>
+</html>
