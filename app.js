@@ -93,7 +93,7 @@ $('b-guardar').onclick = () => { const a = document.createElement('a'); a.href =
 const SERV = ['Corte', 'Barba', 'Ambos'], r = { s: 0, d: 0, h: '' }; let look = '';
 const dias = []; for (let i = 0; dias.length < 5; i++) { const f = new Date(); f.setDate(f.getDate() + i); const t = HORARIO[f.getDay()]; if (t && (i || f.getHours() + 1 < t[1])) dias.push(f); }
 function reservar() {
-  $('r-look').textContent = look ? 'Tu look: ' + look : 'Elige servicio, día y hora';
+  $('r-look').textContent = look ? 'Tu look: ' + look : 'Barbería El Che. Elige servicio, día y hora';
   botones('r-serv', SERV.map((t) => ({ t })), r.s, (i) => { r.s = i; reservar(); });
   botones('r-dias', dias.map((f) => ({ t: f.getDate(), arriba: f.toDateString() === new Date().toDateString() ? 'Hoy' : DIAS[f.getDay()].slice(0, 3), clase: 'dia' })), r.d, (i) => { r.d = i; r.h = ''; reservar(); });
   const f = dias[r.d], [a, b] = HORARIO[f.getDay()], hoy = f.toDateString() === new Date().toDateString(), hs = []; for (let h = a; h < b; h++) hs.push({ t: hh(h), no: hoy && h <= new Date().getHours() });
@@ -108,4 +108,4 @@ $('precios').append(...PRECIOS.map(([n, p]) => linea(n, 'Bs ' + p))); $('horario
 { const n = new Date(), t = HORARIO[n.getDay()], h = n.getHours(); $('abierto').textContent = t && h >= t[0] && h < t[1] ? 'Abierto hasta las ' + hh(t[1]) : 'Cerrado ahora'; }
 function ir(v) { if (v === vista) return; vista = v; for (const x of ['sim', 'res', 'pre']) $('v-' + x).hidden = x !== v; document.querySelectorAll('nav button').forEach((b) => (b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'))); if (v === 'res') reservar(); scrollTo(0, 0); }
 document.querySelectorAll('nav button').forEach((b) => { b.onclick = () => ir(b.dataset.v); });
-galeria(); ir('sim');
+galeria(); ir('res');

@@ -40,7 +40,19 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stro
 </style>
 </head>
 <body>
-<section id="v-sim">
+<section id="v-res">
+  <header><div class="w tit"><h1>Reservar</h1><p id="r-look">Barbería El Che. Elige servicio, día y hora</p></div></header>
+  <main class="w">
+    <div class="aviso">Página en prueba: las reservas todavía no le llegan a la barbería.</div>
+    <div><h2>Servicio</h2><div class="gr g3" id="r-serv"></div></div>
+    <div><h2>Día</h2><div class="gr g5" id="r-dias"></div></div>
+    <div><h2>Hora</h2><div class="gr g4" id="r-horas"></div></div>
+    <form id="r-form" style="display:flex;flex-direction:column;gap:12px"><h2 style="margin:0">Tus datos</h2>
+      <input class="t" id="r-nom" aria-label="Nombre" placeholder="Tu nombre" autocomplete="name"><input class="t" id="r-tel" type="tel" aria-label="Celular" placeholder="Tu celular" autocomplete="tel">
+      <p role="status" id="r-msg" style="margin:0;min-height:20px;font-size:14px;font-weight:700"></p><button class="gran">Probar reserva</button></form>
+  </main>
+</section>
+<section id="v-sim" hidden>
   <header><div class="w tit"><h1>Prueba tu corte</h1><p>Sube tu foto y elige el corte que quieres</p></div></header>
   <main class="w">
     <div id="res" tabindex="-1" hidden>
@@ -55,25 +67,13 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stro
     <p class="nota">Al tocar el botón, las dos fotos se envían a un servicio de inteligencia artificial (Cloudflare) para crear la imagen. Esta página no las guarda. Usa fotos tuyas o que tengas permiso de usar. El resultado es una idea: el corte real depende de tu pelo.</p>
   </main>
 </section>
-<section id="v-res" hidden>
-  <header><div class="w tit"><h1>Reservar</h1><p id="r-look">Elige servicio, día y hora</p></div></header>
-  <main class="w">
-    <div class="aviso">Página en prueba: las reservas todavía no le llegan a la barbería.</div>
-    <div><h2>Servicio</h2><div class="gr g3" id="r-serv"></div></div>
-    <div><h2>Día</h2><div class="gr g5" id="r-dias"></div></div>
-    <div><h2>Hora</h2><div class="gr g4" id="r-horas"></div></div>
-    <form id="r-form" style="display:flex;flex-direction:column;gap:12px"><h2 style="margin:0">Tus datos</h2>
-      <input class="t" id="r-nom" aria-label="Nombre" placeholder="Tu nombre" autocomplete="name"><input class="t" id="r-tel" type="tel" aria-label="Celular" placeholder="Tu celular" autocomplete="tel">
-      <p role="status" id="r-msg" style="margin:0;min-height:20px;font-size:14px;font-weight:700"></p><button class="gran">Probar reserva</button></form>
-  </main>
-</section>
 <section id="v-pre" hidden>
   <header><div class="w hero"><h1>Barbería<br>El Che</h1><p id="abierto"></p><img src="arte/barbero.png" alt=""></div></header>
   <main class="w"><div><h2>Precios</h2><div id="precios"></div></div><div><h2>Horarios</h2><div id="horarios"></div></div></main>
 </section>
 <nav aria-label="Secciones"><div class="w">
-  <button data-v="sim"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M9 10h.01M15 10h.01M9 15c2 1.6 4 1.6 6 0"/></svg>Simulador</button>
   <button data-v="res"><svg viewBox="0 0 24 24"><path d="M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1zM4 10h16M8 3v4M16 3v4"/></svg>Reservar</button>
+  <button data-v="sim"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M9 10h.01M15 10h.01M9 15c2 1.6 4 1.6 6 0"/></svg>Simulador</button>
   <button data-v="pre"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v4l3 2"/></svg>Precios</button>
 </div></nav>
 <script type="module" src="app.js"></script>
